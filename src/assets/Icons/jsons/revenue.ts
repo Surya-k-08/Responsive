@@ -1,0 +1,45 @@
+export const Revenue = {
+    "english": { 
+        "revenue":"Revenue",
+        "startDate":"Start Date",
+        "endDate":"End Date",
+        "export":"Export",
+        "totalRevenue":"Total Revenue",
+        "paid":"Paid",
+        "pending":"Pending",
+        "inClinicRevenue":"In-clinic Revenue",
+        "homeVisitRevenue":"Home Visit Revenue",
+        "videoCallRevenue ":"Video Call Revenue",
+        "aed":"AED",
+        "patientID":"Patient ID",
+        "patientName":"Patient Name",
+        "emailAddress":"Email Address",
+        "phoneNumber":"Phone Number",
+        "appointmentID":"Appointment ID",
+        "appointmentFee":"Appointment Fee",
+        "appointmentDate":"Appointment Date",
+        "paymentType":"Payment Type"
+
+    },
+    "arabic": {
+        "revenue":"ربح",
+        "startDate":"تاريخ البدء",
+        "endDate":"تاريخ الانتهاء",
+        "export":"يصدّر",
+        "totalRevenue":"إجمالي الإيرادات",
+        "paid":"مدفوع",
+        "pending":"قيد الانتظار",
+        "inClinicRevenue":"إيرادات العيادة",
+        "homeVisitRevenue":"إيرادات الزيارات المنزلية",
+        "videoCallRevenue ":"إيرادات مكالمات الفيديو",
+        "aed":"درهم",
+        "patientID":"معرف المريض",
+        "patientName":"اسم المريض",
+        "emailAddress":"عنوان البريد الإلكتروني",
+        "phoneNumber":"رقم التليفون",
+        "appointmentID":"معرف الموعد",
+        "appointmentFee":"رسوم التعيين",
+        "appointmentDate":"تاريخ التعيين",
+        "paymentType":"نوع الدفع"
+    }
+}

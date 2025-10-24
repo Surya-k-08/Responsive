@@ -1,0 +1,15 @@
+
+<h2>Parent Component</h2>
+
+<!-- Input to send to child -->
+<input [(ngModel)]="parentMessage" placeholder="Type message to child" />
+
+<!-- Use child component -->
+<app-child 
+  [childInput]="parentMessage" 
+  (childOutput)="onChildMessage($event)">
+</app-child>
+
+<!-- Show reply from child -->
+<p><strong>Message from Child:</strong> {{ messageFromChild }}</p>
+

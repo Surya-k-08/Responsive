@@ -1,0 +1,303 @@
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-lg-3">
+      <input
+        type="text"
+        placeholder="search..."
+        [(ngModel)]="search"
+        class="form-control"
+      />
+    </div>
+    <div class="col-lg-7"></div>
+    <div class="col-lg-2">
+      <button (click)="openAssetPopUp(AssetPopUp)" class="btn btn-primary px-5">
+        Add
+      </button>
+    </div>
+  </div>
+  <div class="row mt-3">
+    <div class="col-lg-4">
+      <h6>Showing {{ assetList.length }} results</h6>
+    </div>
+  </div>
+  <div class="row mt-3">
+    <div class="col-lg-12">
+      <table>
+        <tr>
+          <th>Asset Name</th>
+          <th>Amount</th>
+          <th>Warranty Expiry Date</th>
+          <th>Invoice</th>
+          <th>Vendor</th>
+          <th>Actions</th>
+          <th>Edit in Form</th>
+        </tr>
+        <tr *ngFor="let data of assetList | search : search">
+          <td>{{ data.assetName }}</td>
+          <td>{{ data.amount }}</td>
+          <td>{{ data.expiryDate | date : "yyyy-MM-dd" }}</td>
+          <td>
+            <button
+              (click)="openAssetViewPopUp(data.id, AssetViewPopUp)"
+              class="btn btn-outline-dark"
+            >
+              View
+            </button>
+          </td>
+          <td>{{ data.vendorName }}</td>
+          <td>
+            <img
+              style="width: 20px"
+              src="assets/Icons/edit.png"
+              (click)="openAssetPopUp(AssetPopUp, data.id)"
+              alt=""
+            />
+            &nbsp;
+            <img
+              (click)="DeleteAsset(data.id)"
+              style="width: 20px"
+              src="assets/Icons/delete.png"
+              alt=""
+            />
+          </td>
+          <td>
+            <img
+              style="width: 20px"
+              src="assets/Icons/edit.png"
+              (click)="navigateToEditForm(data.id)"
+              alt="Edit"
+            />
+          </td>
+        </tr>
+      </table>
+      <button (click)="form()" class="btn btn-success px-5 mb-2">+</button> &nbsp;
+      <button (click)="digievent()" class="btn btn-primary px-5 mb-2">Digievent</button>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <div class="row">
+  <div class="col-lg-4">
+    <label for="">Country</label>
+    <select class="form-control" (change)="onCountryChange($event)" [value]="selectedCountryID" name="" id="">
+      <option value=""disabled selected>Select Country</option>
+      <option *ngFor="let data of countryList" [value]="data.id">{{data.name}} {{data.short}}</option>
+    </select>
+  </div>
+  <div class="col-lg-4">
+    <label for="">State</label>
+    <select class="form-control" (change)="onStateChange($event)" [value]="selectedStateID" name="" id="">
+      <option value=""selected>Select State</option>
+      <option *ngFor="let data of filteredStates" [value]="data.id">{{data.name}} {{data.short}}</option>
+    </select>
+  </div>
+  <div class="col-lg-4">
+    <label for="">City</label>
+    <select class="form-control" [value]="selectedCityID" name="" id="">
+      <option value="" selected>Select City</option>
+      <option *ngFor="let data of filteredCities" [value]="data.id">{{data.name}} {{data.short}}</option>
+    </select>
+  </div>
+  <select [(ngModel)]="selectedOption">
+  <option [ngValue]="null">Choose...</option>
+  <option [value]="'angular'">Angular</option>
+</select>
+Enter num <input type="number" [(ngModel)]="num">
+<div [ngSwitch]="num">
+  <div *ngSwitchCase="1">one</div>
+  <div *ngSwitchCase="2">two</div>
+  <div *ngSwitchCase="3">three</div>
+  <div *ngSwitchCase="4">four</div>
+  <div *ngSwitchCase="5">five</div>
+  <div *ngSwitchCase="6">six</div>
+  <div *ngSwitchCase="7">seven</div>
+  <div *ngSwitchCase="8">eight</div>
+  <div *ngSwitchCase="9">nine</div>
+</div>
+Red<input type="checkbox" [(ngModel)]="EnableRed">
+Big<input type="checkbox" [(ngModel)]="EnableBig">
+<div [ngClass]="{primary:EnableRed,big:EnableBig}">ng class example</div>
+</div>
+</div>
+
+
+  <span (click)="toggleDropdown()">
+    Read this 
+    <i 
+      [ngClass]="{
+        'bi-chevron-up': isOpen, 
+        'bi-chevron-down': !isOpen
+      }"
+
+    ></i>
+    </span>
+
+  <div *ngIf="isOpen" class="dropdown-content" style="margin-top: 10px;">
+    <p>
+      This is the content shown when the dropdown is open. You can place any HTML here.
+    </p>
+  </div> <br>
+
+  color<input type="text" [(ngModel)]="color">
+<div [ngStyle]="{'color':color}">
+ng style example
+</div>
+
+
+
+
+
+
+<ng-template #AssetPopUp let-modal>
+  <div class="modal-header">
+    <h6 class="title"><b>Asset</b></h6>
+    <img
+      src="assets/Icons/close.png"
+      style="width: 15px"
+      (click)="modal.dismiss('Cross click')"
+    />
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="assetManagementForm">
+      <div class="row">
+        <div class="col-lg-3">
+          <div class="did-floating-label-content">
+            <input
+              class="did-floating-input"
+              type="text"
+              placeholder=" "
+              formControlName="AssetName"
+            />
+            <label class="did-floating-label"
+              >Asset Name<span class="commonast">*</span></label
+            >
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="did-floating-label-content">
+            <input
+              class="did-floating-input"
+              type="text"
+              placeholder=" "
+              formControlName="Amount"
+            />
+            <label class="did-floating-label"
+              >Amount<span class="commonast">*</span></label
+            >
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="did-floating-label-content">
+            <input
+              class="did-floating-input"
+              type="date"
+              placeholder=" "
+              formControlName="ExpiryDate"
+            />
+            <label class="did-floating-label"
+              >Warranty Expiry Date<span class="commonast">*</span></label
+            >
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="did-floating-label-content">
+            <input
+              class="did-floating-input"
+              type="text"
+              placeholder=" "
+              formControlName="VendorName"
+            />
+            <label class="did-floating-label"
+              >Vendor Name<span class="commonast">*</span></label
+            >
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="did-floating-label-content">
+            <input
+              class="did-floating-input"
+              type="text"
+              placeholder="Invoice URL"
+              formControlName="InvoiceURL"
+            />
+            <label class="did-floating-label"
+              >InvoiceURL<span class="commonast">*</span></label
+            >
+          </div>
+        </div>
+          <div 
+  class="dropzone border border-2 rounded text-center position-relative"
+  (drop)="onDrop($event)" 
+  (dragover)="onDragOver($event)" 
+  (dragleave)="onDragLeave($event)"
+  (click)="fileInput.click()"
+>
+  <!-- Hidden file input -->
+  <input #fileInput type="file" accept="image/*" (change)="onFileSelected($event)" hidden />
+
+  <!-- If image is selected -->
+  <ng-container *ngIf="imagePreview; else placeholder">
+    <img 
+      [src]="imagePreview" 
+      alt="Preview" 
+      class="img-fluid preview-image"
+    />
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-2" (click)="removeImage($event)"></button>
+  </ng-container>
+
+  <!-- Placeholder when no image is selected -->
+  <ng-template #placeholder>
+    <div class="d-flex flex-column align-items-center justify-content-center text-muted p-4" style="height: 180px;">
+      <i class="bi bi-cloud-arrow-up-fill fs-1 mb-2"></i>
+      <p class="mb-0">Drag & drop an image here</p>
+      <p class="mb-0">or click to upload</p>
+    </div>
+    <input [value]="userName" >
+    <div [innerHTML]="example"></div>
+    <input type="checkbox" [checked]="isAgreed">I agree 
+    <button [disabled]="!isFormValid">Submit</button>    
+  </ng-template>
+</div>
+
+
+
+        <div class="col-lg-12">
+          <button
+            (click)="saveAsset()"
+            class="btn btn-primary mt-2 float-end px-5"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+
+
+</ng-template>
+<ng-template #AssetViewPopUp let-modal>
+  <div class="modal-header">
+    <h6 class="title"><b>Asset Details</b></h6>
+    <img
+      src="assets/Icons/close.png"
+      style="width: 15px"
+      (click)="modal.dismiss('Cross click')"
+    />
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-lg-12">
+        <div *ngIf="assetData">
+          <h4>{{ assetData.assetName }}</h4>
+          <hr />
+          <h4>{{ assetData.amount }}</h4>
+          <hr />
+          <h4>{{ assetData.expiryDate | date : "yyyy-MM-dd" }}</h4>
+          <hr />
+          <h4>{{ assetData.vendorName }}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,80 @@
+<div class="container mt-5">
+    <form [formGroup]="assetManagementForm">
+      <div class="row">
+        <div class="col-lg-3">
+          <div class="did-floating-label-content">
+            <input
+              class="did-floating-input"
+              type="text"
+              placeholder=" "
+              formControlName="AssetName"
+            />
+            <label class="did-floating-label"
+              >Asset Name<span class="commonast">*</span></label
+            >
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="did-floating-label-content">
+            <input
+              class="did-floating-input"
+              type="text"
+              placeholder=" "
+              formControlName="Amount"
+            />
+            <label class="did-floating-label"
+              >Amount<span class="commonast">*</span></label
+            >
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="did-floating-label-content">
+            <input
+              class="did-floating-input"
+              type="date"
+              placeholder=" "
+              formControlName="ExpiryDate"
+            />
+            <label class="did-floating-label"
+              >Warranty Expiry Date<span class="commonast">*</span></label
+            >
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="did-floating-label-content">
+            <input
+              class="did-floating-input"
+              type="text"
+              placeholder=" "
+              formControlName="VendorName"
+            />
+            <label class="did-floating-label"
+              >Vendor Name<span class="commonast">*</span></label
+            >
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="did-floating-label-content">
+            <input
+              class="did-floating-input"
+              type="text"
+              placeholder="Invoice URL"
+              formControlName="InvoiceURL"
+            />
+            <label class="did-floating-label"
+              >InvoiceURL<span class="commonast">*</span></label
+            >
+          </div>
+        </div>
+        <div class="col-lg-12">
+          <button
+            (click)="saveAsset()"
+            class="btn btn-primary mt-2 float-end px-5"
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </form>
+
+</div>

@@ -1,0 +1,9 @@
+<h3>Child Component</h3>
+
+<!-- Show message from parent -->
+<p><strong>Message from Parent:</strong> {{ childInput }}</p>
+
+<!-- Input to send back to parent -->
+<input [(ngModel)]="childMessage" placeholder="Type message to parent" />
+<button (click)="sendToParent()">Send to Parent</button>
+
